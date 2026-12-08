@@ -1,12 +1,24 @@
-// Write your code here
+let products = ["Laptop", "Phone", "Headphones", "Monitor"]
 
+let first = products.find(function logFirstProduct(gadget){
+  return gadget == 'Laptop';
+})
+console.log(first);
 
+function addProduct(name){
+  products.push(name);
+}
+addProduct("Tablet");
+console.log(products);
 
-// Export the necessary parts for testing
-module.exports = {
-  logFirstProduct: typeof logFirstProduct !== 'undefined' ? logFirstProduct : undefined,
-  addProduct: typeof addProduct !== 'undefined' ? addProduct : undefined,
-  updateProductName: typeof updateProductName !== 'undefined' ? updateProductName : undefined,
-  removeLastProduct: typeof removeLastProduct !== 'undefined' ? removeLastProduct : undefined,
-  products
-};
+function updateProductName(update){
+  products.splice(0, 1, update);
+}
+updateProductName("Airpods");
+console.log(products);
+
+function removeLastProduct(){
+  products.pop();
+}
+removeLastProduct();
+console.log(products);
